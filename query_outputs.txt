@@ -1,0 +1,58 @@
+
+--- 1_SELECT_WHERE ---
+SELECT title, price_inr FROM books WHERE price_inr > 3000 ORDER BY price_inr DESC LIMIT 3;
+                              title  price_inr
+0     Boar Island (Anna Pigeon #19)    6275.14
+1               The Past Never Ends    5960.75
+2  The Last Painting of Sara de Vos    5860.52
+
+--- 2_DISTINCT ---
+SELECT DISTINCT category_name FROM categories;
+        category_name
+0             Mystery
+1  Historical Fiction
+2      Sequential Art
+
+--- 3_BETWEEN ---
+SELECT title, rating FROM books WHERE rating BETWEEN 4 AND 5;
+                                                title  rating
+0                                       Sharp Objects       4
+1                                 The Past Never Ends       4
+2     The Murder of Roger Ackroyd (Hercule Poirot #4)       4
+3              A Time of Torment (Charlie Parker #14)       5
+4   Murder at the 42nd Street Library (Raymond Amb...       4
+5   What Happened on Beale Street (Secrets of the ...       5
+6   The Bachelor Girl's Guide to Murder (Herringfo...       5
+7    Delivering the Truth (Quaker Midwife Mystery #1)       4
+8             A Flight of Arrows (The Pathfinders #2)       5
+9                                        Mrs. Houdini       5
+10                          The Marriage of Opposites       4
+11                                  A Paris Apartment       4
+12    World Without End (The Pillars of the Earth #2)       4
+13                              The Passion of Dolssa       5
+14                             Voyager (Outlander #3)       5
+15                                       The Red Tent       5
+16  Scott Pilgrim's Precious Little Life (Scott Pi...       5
+17                                    This One Summer       4
+18           The Nameless City (The Nameless City #1)       4
+19  Princess Jellyfish 2-in-1 Omnibus, Vol. 01 (Pr...       5
+20  Outcast, Vol. 1: A Darkness Surrounds Him (Out...       4
+21                               Danganronpa Volume 1       4
+22  Codename Baboushka, Volume 1: The Conclave of ...       4
+23                                      Camp Midnight       4
+
+--- 4_IN ---
+SELECT title FROM books WHERE rating IN (1,2) AND in_stock=1 LIMIT 3;
+                            title
+0            In a Dark, Dark Wood
+1                A Murder in Time
+2  The Last Mile (Amos Decker #2)
+
+--- 5_JOIN ---
+SELECT c.category_name, b.title, b.rating FROM books b JOIN categories c ON b.category_id=c.category_id WHERE b.rating=5 LIMIT 5;
+        category_name                                              title  rating
+0             Mystery             A Time of Torment (Charlie Parker #14)       5
+1             Mystery  What Happened on Beale Street (Secrets of the ...       5
+2             Mystery  The Bachelor Girl's Guide to Murder (Herringfo...       5
+3  Historical Fiction            A Flight of Arrows (The Pathfinders #2)       5
+4  Historical Fiction                                       Mrs. Houdini       5
